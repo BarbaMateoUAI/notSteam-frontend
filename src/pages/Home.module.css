@@ -1,0 +1,6 @@
+/* Estilos del catálogo: las tarjetas en filas que bajan de línea cuando no entran. */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
