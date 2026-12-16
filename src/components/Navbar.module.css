@@ -1,0 +1,34 @@
+/* Estilos de la barra de navegación, armada con Flexbox. */
+
+/* Logo a la izquierda y links a la derecha */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  background-color: #171a21;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+/* Los links en fila, con espacio entre ellos */
+.links {
+  display: flex;
+  gap: 20px;
+}
+
+.link {
+  color: #c7d5e0;
+  text-decoration: none;
+}
+
+/* El link de la página actual se ve en blanco y subrayado */
+.active {
+  color: #ffffff;
+  text-decoration: underline;
+}

@@ -1,1 +1,15 @@
 /* Estilos globales de la aplicación (reset, variables y tipografía). */
+
+/* Reset mínimo: que padding y border se incluyan en el ancho de cada elemento */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, Arial, sans-serif;
+  background-color: #1b2838;
+  color: #c7d5e0;
+}

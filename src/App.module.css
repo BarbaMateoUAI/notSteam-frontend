@@ -1,0 +1,6 @@
+/* Estilos del layout general: el contenido centrado y con un ancho máximo. */
+.main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
