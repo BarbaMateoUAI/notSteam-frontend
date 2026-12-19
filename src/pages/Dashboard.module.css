@@ -45,3 +45,19 @@
   font-size: inherit;
   cursor: pointer;
 }
+
+/* Los botones de cada fila, uno al lado del otro */
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Eliminar en rojo: es la acción que no se puede deshacer */
+.delete {
+  padding: 4px 12px;
+  border: 1px solid #ff7b7b;
+  background-color: transparent;
+  color: #ff7b7b;
+  font-size: inherit;
+  cursor: pointer;
+}

@@ -59,6 +59,34 @@ export const updateGame = createAsyncThunk(
   }
 );
 
+// PATCH /api/games/:id/status → baja lógica: solo cambia activo (true o false).
+// El juego sigue en la base, pero deja de aparecer en el catálogo público.
+export const toggleGameStatus = createAsyncThunk(
+  'games/toggleGameStatus',
+  async ({ id, activo }, { rejectWithValue }) => {
+    try {
+      const response = await api.patch(`/games/${id}/status`, { activo });
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(mensajeDeError(error, 'No se pudo cambiar el estado del juego'));
+    }
+  }
+);
+
+// DELETE /api/games/:id → baja física: el juego se borra de la base.
+// El backend responde { message, id }: devolvemos el id para sacarlo de la lista.
+export const deleteGame = createAsyncThunk(
+  'games/deleteGame',
+  async (id, { rejectWithValue }) => {
+    try {
+      await api.delete(`/games/${id}`);
+      return id;
+    } catch (error) {
+      return rejectWithValue(mensajeDeError(error, 'No se pudo eliminar el juego'));
+    }
+  }
+);
+
 const initialState = {
   items: [], // la lista de juegos
   status: 'idle', // 'idle' | 'loading' | 'succeeded' | 'failed'
@@ -79,6 +107,14 @@ const fallo = (state, action) => {
   state.error = action.payload;
 };
 
+// Reemplaza en la lista el juego que devolvió el backend (lo busca por _id).
+const reemplazarJuego = (state, action) => {
+  const index = state.items.findIndex((game) => game._id === action.payload._id);
+  if (index !== -1) {
+    state.items[index] = action.payload;
+  }
+};
+
 const gamesSlice = createSlice({
   name: 'games',
   initialState,
@@ -96,14 +132,15 @@ const gamesSlice = createSlice({
       .addCase(createGame.fulfilled, (state, action) => {
         state.items.unshift(action.payload);
       })
-      // Reemplazamos el juego editado por la versión que devolvió el backend.
-      .addCase(updateGame.fulfilled, (state, action) => {
-        const index = state.items.findIndex((game) => game._id === action.payload._id);
-        if (index !== -1) {
-          state.items[index] = action.payload;
-        }
+      // Editar y cambiar el estado devuelven el juego actualizado: lo reemplazamos en la lista.
+      .addCase(updateGame.fulfilled, reemplazarJuego)
+      .addCase(toggleGameStatus.fulfilled, reemplazarJuego)
+      // filter crea una lista nueva sin el juego eliminado.
+      .addCase(deleteGame.fulfilled, (state, action) => {
+        state.items = state.items.filter((game) => game._id !== action.payload);
       });
-    // Los errores de crear o editar no se guardan acá: los muestra el formulario.
+    // Los errores de crear, editar, cambiar estado o eliminar no se guardan acá:
+    // los muestra el Dashboard.
   },
 });
 

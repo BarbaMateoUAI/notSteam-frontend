@@ -1,8 +1,15 @@
 // Panel privado para administrar el catálogo (crear, editar, dar de baja y eliminar juegos).
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { fetchAllGames, createGame, updateGame } from '../store/gamesSlice.js';
+import {
+  fetchAllGames,
+  createGame,
+  updateGame,
+  toggleGameStatus,
+  deleteGame,
+} from '../store/gamesSlice.js';
 import GameForm from '../components/GameForm.jsx';
+import Modal from '../components/Modal.jsx';
 import styles from './Dashboard.module.css';
 
 function Dashboard() {
@@ -14,6 +21,12 @@ function Dashboard() {
   const [mostrarFormulario, setMostrarFormulario] = useState(false);
   const [juegoAEditar, setJuegoAEditar] = useState(null);
   const [errorServidor, setErrorServidor] = useState(null);
+
+  // juegoAEliminar: el juego que se quiere borrar. Si no es null, se muestra el Modal.
+  const [juegoAEliminar, setJuegoAEliminar] = useState(null);
+  const [eliminando, setEliminando] = useState(false);
+  // Error al cambiar el estado o eliminar (se muestra arriba de la tabla).
+  const [errorAccion, setErrorAccion] = useState(null);
 
   // Al entrar al panel pedimos TODOS los juegos (también los inactivos).
   useEffect(() => {
@@ -47,6 +60,27 @@ function Dashboard() {
     cerrarFormulario();
   };
 
+  // Baja lógica: si está activo lo desactivamos, y al revés.
+  const handleToggleStatus = async (game) => {
+    setErrorAccion(null);
+    const resultado = await dispatch(toggleGameStatus({ id: game._id, activo: !game.activo }));
+    if (resultado.meta.requestStatus === 'rejected') {
+      setErrorAccion(resultado.payload);
+    }
+  };
+
+  // Baja física: solo se ejecuta cuando el usuario confirma en el Modal.
+  const handleConfirmDelete = async () => {
+    setEliminando(true);
+    setErrorAccion(null);
+    const resultado = await dispatch(deleteGame(juegoAEliminar._id));
+    if (resultado.meta.requestStatus === 'rejected') {
+      setErrorAccion(resultado.payload);
+    }
+    setEliminando(false);
+    setJuegoAEliminar(null); // cerramos el Modal
+  };
+
   // Mientras se crea o edita un juego, el formulario ocupa el lugar de la lista.
   if (mostrarFormulario) {
     return (
@@ -67,6 +101,8 @@ function Dashboard() {
           Nuevo juego
         </button>
       </div>
+
+      {errorAccion && <p className={styles.error}>{errorAccion}</p>}
 
       {status === 'loading' && <p>Cargando juegos...</p>}
       {status === 'failed' && <p className={styles.error}>{error}</p>}
@@ -94,15 +130,32 @@ function Dashboard() {
                 <td>${game.precio.toFixed(2)}</td>
                 <td>{game.descuento}%</td>
                 <td>{game.activo ? 'Activo' : 'Inactivo'}</td>
-                <td>
+                <td className={styles.actions}>
                   <button type="button" className={styles.action} onClick={() => abrirFormulario(game)}>
                     Editar
+                  </button>
+                  <button type="button" className={styles.action} onClick={() => handleToggleStatus(game)}>
+                    {game.activo ? 'Dar de baja' : 'Activar'}
+                  </button>
+                  <button type="button" className={styles.delete} onClick={() => setJuegoAEliminar(game)}>
+                    Eliminar
                   </button>
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
+      )}
+
+      {/* El Modal solo se muestra si hay un juego elegido para eliminar */}
+      {juegoAEliminar && (
+        <Modal
+          titulo="Eliminar juego"
+          mensaje={`¿Seguro que querés eliminar "${juegoAEliminar.titulo}"? Esta acción no se puede deshacer.`}
+          onConfirm={handleConfirmDelete}
+          onCancel={() => setJuegoAEliminar(null)}
+          procesando={eliminando}
+        />
       )}
     </section>
   );
