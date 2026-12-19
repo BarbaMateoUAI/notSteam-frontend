@@ -4,6 +4,7 @@ import Home from '../pages/Home.jsx';
 import Login from '../pages/Login.jsx';
 import Register from '../pages/Register.jsx';
 import Dashboard from '../pages/Dashboard.jsx';
+import PrivateRoute from './PrivateRoute.jsx';
 
 function AppRouter() {
   return (
@@ -11,8 +12,15 @@ function AppRouter() {
       <Route path="/" element={<Home />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
-      {/* En el paso 15 esta ruta se va a proteger con PrivateRoute */}
-      <Route path="/dashboard" element={<Dashboard />} />
+      {/* Ruta privada: PrivateRoute decide si muestra el Dashboard o redirige a /login */}
+      <Route
+        path="/dashboard"
+        element={
+          <PrivateRoute>
+            <Dashboard />
+          </PrivateRoute>
+        }
+      />
       {/* Cualquier otra URL vuelve al Home */}
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

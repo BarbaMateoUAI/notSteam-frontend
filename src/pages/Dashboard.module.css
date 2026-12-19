@@ -1,0 +1,47 @@
+/* Estilos del panel de administración. */
+
+/* Título a la izquierda y botón "Nuevo juego" a la derecha */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.newButton {
+  padding: 10px 20px;
+  border: none;
+  background-color: #4c6b22;
+  color: #ffffff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.error {
+  color: #ff7b7b;
+}
+
+/* Tabla con todos los juegos */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: 8px;
+  border-bottom: 1px solid #2a475e;
+  text-align: left;
+}
+
+.table th {
+  color: #ffffff;
+}
+
+.action {
+  padding: 4px 12px;
+  border: 1px solid #c7d5e0;
+  background-color: transparent;
+  color: #c7d5e0;
+  font-size: inherit;
+  cursor: pointer;
+}

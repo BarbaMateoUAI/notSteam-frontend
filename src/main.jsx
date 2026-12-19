@@ -12,8 +12,11 @@ createRoot(document.getElementById('root')).render(
   <StrictMode>
     {/* Provider le da acceso al store de Redux a todos los componentes */}
     <Provider store={store}>
-      {/* BrowserRouter permite que la app cambie de página según la URL */}
-      <BrowserRouter>
+      {/* BrowserRouter permite que la app cambie de página según la URL.
+          useTransitions={false}: los cambios de página se aplican al instante, junto con
+          los cambios de Redux. Así, al hacer logout desde /dashboard, la app va directo al
+          Home (si no, PrivateRoute vería primero que no hay token y mandaría a /login). */}
+      <BrowserRouter useTransitions={false}>
         <App />
       </BrowserRouter>
     </Provider>

@@ -7,6 +7,15 @@ const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL,
 });
 
-// En el paso del login se va a agregar un interceptor que sume el token JWT a cada petición.
+// Interceptor: se ejecuta antes de CADA petición.
+// Si hay un token guardado, lo agrega en el header Authorization con el formato "Bearer <token>",
+// que es lo que espera el middleware auth del backend. Así no lo repetimos en cada llamada.
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem('token');
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
 
 export default api;

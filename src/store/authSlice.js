@@ -72,6 +72,14 @@ const authSlice = createSlice({
       state.error = null;
       state.status = 'idle';
     },
+    // Cierra la sesión: borra el token y el usuario de Redux y de localStorage.
+    // No hace falta avisarle al backend: el JWT no se guarda en el servidor.
+    logout: (state) => {
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      state.token = null;
+      state.user = null;
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -84,5 +92,5 @@ const authSlice = createSlice({
   },
 });
 
-export const { clearAuthError } = authSlice.actions;
+export const { clearAuthError, logout } = authSlice.actions;
 export default authSlice.reducer;

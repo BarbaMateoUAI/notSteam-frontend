@@ -1,0 +1,78 @@
+/* Estilos del formulario para crear o editar un juego. */
+
+/* Los campos uno debajo del otro */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 500px;
+}
+
+.form h2 {
+  margin: 0;
+}
+
+/* Cada campo: el texto, el input y el error, apilados */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field input,
+.field textarea {
+  padding: 8px;
+  border: 1px solid #2a475e;
+  background-color: #32404e;
+  color: #ffffff;
+  font-size: 1rem;
+}
+
+/* El checkbox y su texto en la misma fila */
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.error {
+  color: #ff7b7b;
+  font-size: 0.85rem;
+}
+
+.serverError {
+  margin: 0;
+  padding: 8px;
+  border: 1px solid #ff7b7b;
+  color: #ff7b7b;
+}
+
+/* Guardar y Cancelar uno al lado del otro */
+.buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.save,
+.cancel {
+  padding: 10px 20px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.save {
+  border: none;
+  background-color: #4c6b22;
+  color: #ffffff;
+}
+
+.save:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.cancel {
+  border: 1px solid #c7d5e0;
+  background-color: transparent;
+  color: #c7d5e0;
+}

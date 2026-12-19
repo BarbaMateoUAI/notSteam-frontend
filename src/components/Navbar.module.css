@@ -19,6 +19,7 @@
 /* Los links en fila, con espacio entre ellos */
 .links {
   display: flex;
+  align-items: center;
   gap: 20px;
 }
 
@@ -31,4 +32,19 @@
 .active {
   color: #ffffff;
   text-decoration: underline;
+}
+
+/* Nombre del usuario logueado */
+.user {
+  color: #8f98a0;
+}
+
+/* Botón para cerrar sesión */
+.logout {
+  padding: 4px 12px;
+  border: 1px solid #c7d5e0;
+  background-color: transparent;
+  color: #c7d5e0;
+  font-size: inherit;
+  cursor: pointer;
 }
