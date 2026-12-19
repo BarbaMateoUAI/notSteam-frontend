@@ -13,3 +13,14 @@ body {
   background-color: #1b2838;
   color: #c7d5e0;
 }
+
+/* Links celestes, para que se lean sobre el fondo oscuro */
+a {
+  color: #66c0f4;
+}
+
+/* Inputs y botones no heredan la fuente por defecto: se la indicamos */
+input,
+button {
+  font-family: inherit;
+}

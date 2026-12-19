@@ -1,0 +1,55 @@
+/* Estilos compartidos por los formularios de Login y Register. */
+
+/* Formulario angosto y centrado en la página */
+.container {
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+/* Los campos uno debajo del otro */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Cada campo: el texto, el input y el error, apilados */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field input {
+  padding: 8px;
+  border: 1px solid #2a475e;
+  background-color: #32404e;
+  color: #ffffff;
+  font-size: 1rem;
+}
+
+.error {
+  color: #ff7b7b;
+  font-size: 0.85rem;
+}
+
+.serverError {
+  margin: 0;
+  padding: 8px;
+  border: 1px solid #ff7b7b;
+  color: #ff7b7b;
+}
+
+.button {
+  padding: 10px;
+  border: none;
+  background-color: #4c6b22;
+  color: #ffffff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

@@ -9,10 +9,13 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@hookform/resolvers": "^7.0.22",
     "@reduxjs/toolkit": "^2.16.0",
     "axios": "^1.22.0",
+    "joi": "^18.3.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-hook-form": "^7.94.0",
     "react-redux": "^9.3.1",
     "react-router-dom": "^7.18.7"
   },
