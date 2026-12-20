@@ -18,4 +18,23 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
+// Interceptor de respuestas: se ejecuta cuando vuelve CADA respuesta.
+// Si el backend responde 401 (token vencido o inválido) a un pedido privado,
+// borramos la sesión y mandamos al usuario a iniciar sesión de nuevo.
+// Los pedidos de /auth quedan afuera: ahí un 401 significa "contraseña incorrecta"
+// y el error lo tiene que mostrar el formulario de login.
+api.interceptors.response.use(
+  (response) => response, // si salió bien, la respuesta sigue igual
+  (error) => {
+    const esPedidoDeAuth = error.config?.url?.startsWith('/auth');
+    if (error.response?.status === 401 && !esPedidoDeAuth) {
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      // Recargamos la app en /login: Redux arranca de nuevo leyendo localStorage (ya vacío).
+      window.location.href = '/login';
+    }
+    return Promise.reject(error); // el error sigue llegando al thunk que hizo el pedido
+  }
+);
+
 export default api;

@@ -19,8 +19,9 @@ a {
   color: #66c0f4;
 }
 
-/* Inputs y botones no heredan la fuente por defecto: se la indicamos */
+/* Inputs, textareas y botones no heredan la fuente por defecto: se la indicamos */
 input,
+textarea,
 button {
   font-family: inherit;
 }

@@ -50,7 +50,7 @@ function GameForm({ game, onSave, onCancel, serverError }) {
 
   return (
     <form onSubmit={handleSubmit(onSave)} className={styles.form} noValidate>
-      <h2>{game ? 'Editar juego' : 'Nuevo juego'}</h2>
+      <h1>{game ? 'Editar juego' : 'Nuevo juego'}</h1>
 
       <label className={styles.field}>
         Título

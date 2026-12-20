@@ -1,10 +1,17 @@
 /* Estilos del panel de administración. */
 
-/* Título a la izquierda y botón "Nuevo juego" a la derecha */
+/* Título a la izquierda y botón "Nuevo juego" a la derecha (abajo si no entra) */
 .header {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.header h1 {
+  margin: 0;
 }
 
 .newButton {
@@ -18,6 +25,12 @@
 
 .error {
   color: #ff7b7b;
+}
+
+/* Si la tabla es más ancha que la pantalla (celular), se scrollea de costado
+   en vez de romper toda la página. */
+.tableWrapper {
+  overflow-x: auto;
 }
 
 /* Tabla con todos los juegos */
@@ -37,6 +50,11 @@
   color: #ffffff;
 }
 
+/* Los juegos dados de baja se ven más apagados */
+.inactive {
+  color: #8f98a0;
+}
+
 .action {
   padding: 4px 12px;
   border: 1px solid #c7d5e0;
@@ -46,10 +64,18 @@
   cursor: pointer;
 }
 
-/* Los botones de cada fila, uno al lado del otro */
+/* Los botones de cada fila, uno al lado del otro.
+   Va en un div dentro del td: si el td tuviera display: flex dejaría de comportarse
+   como celda y se desalinearía la tabla. */
 .actions {
   display: flex;
   gap: 8px;
+}
+
+/* Que "Dar de baja" no se parta en dos renglones */
+.action,
+.delete {
+  white-space: nowrap;
 }
 
 /* Eliminar en rojo: es la acción que no se puede deshacer */

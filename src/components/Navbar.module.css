@@ -1,10 +1,13 @@
 /* Estilos de la barra de navegación, armada con Flexbox. */
 
-/* Logo a la izquierda y links a la derecha */
+/* Logo a la izquierda y links a la derecha.
+   flex-wrap: si no entran en una fila (celular), los links bajan a la siguiente. */
 .navbar {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
   padding: 12px 24px;
   background-color: #171a21;
 }
@@ -19,6 +22,7 @@
 /* Los links en fila, con espacio entre ellos */
 .links {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 20px;
 }

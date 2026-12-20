@@ -1,6 +1,10 @@
 /* Estilos de la tarjeta de un juego. */
 
+/* En columna: imagen arriba y el resto abajo.
+   Las tarjetas de una misma fila miden lo mismo de alto (Flexbox las estira). */
 .card {
+  display: flex;
+  flex-direction: column;
   width: 240px;
   background-color: #16202d;
 }
@@ -13,7 +17,11 @@
   object-fit: cover;
 }
 
+/* flex: 1 hace que el cuerpo ocupe todo el alto que sobra de la tarjeta */
 .body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
   padding: 12px;
 }
 
@@ -28,8 +36,11 @@
   font-size: 0.85rem;
 }
 
-/* Descuento, precio viejo y precio final en una fila, alineados a la derecha */
+/* Descuento, precio viejo y precio final en una fila, alineados a la derecha.
+   margin-top: auto los empuja al fondo: así quedan a la misma altura en todas las tarjetas,
+   aunque algún título ocupe más renglones. */
 .prices {
+  margin-top: auto;
   display: flex;
   justify-content: flex-end;
   align-items: center;

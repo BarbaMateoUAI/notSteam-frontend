@@ -2,5 +2,10 @@
 .grid {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 20px;
+}
+
+.error {
+  color: #ff7b7b;
 }

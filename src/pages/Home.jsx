@@ -20,17 +20,21 @@ function Home() {
       <h1>Catálogo</h1>
 
       {status === 'loading' && <p>Cargando juegos...</p>}
-      {status === 'failed' && <p>{error}</p>}
+      {status === 'failed' && <p className={styles.error}>{error}</p>}
       {status === 'succeeded' && items.length === 0 && (
         <p>No hay juegos disponibles.</p>
       )}
 
-      {/* Una tarjeta por juego. key ayuda a React a identificar cada elemento de la lista */}
-      <div className={styles.grid}>
-        {items.map((game) => (
-          <GameCard key={game._id} game={game} />
-        ))}
-      </div>
+      {/* Una tarjeta por juego. key ayuda a React a identificar cada elemento de la lista.
+          Solo se muestran cuando terminó de cargar: si venimos del Dashboard, items todavía
+          tiene la lista anterior (con los inactivos) hasta que llega la respuesta. */}
+      {status === 'succeeded' && (
+        <div className={styles.grid}>
+          {items.map((game) => (
+            <GameCard key={game._id} game={game} />
+          ))}
+        </div>
+      )}
     </section>
   );
 }

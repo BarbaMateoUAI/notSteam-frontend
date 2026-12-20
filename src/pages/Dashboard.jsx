@@ -109,42 +109,46 @@ function Dashboard() {
       {status === 'succeeded' && items.length === 0 && <p>Todavía no hay juegos cargados.</p>}
 
       {status === 'succeeded' && items.length > 0 && (
-        <table className={styles.table}>
-          <thead>
-            <tr>
-              <th>Título</th>
-              <th>Género</th>
-              <th>Plataforma</th>
-              <th>Precio</th>
-              <th>Descuento</th>
-              <th>Estado</th>
-              <th>Acciones</th>
-            </tr>
-          </thead>
-          <tbody>
-            {items.map((game) => (
-              <tr key={game._id}>
-                <td>{game.titulo}</td>
-                <td>{game.genero}</td>
-                <td>{game.plataforma}</td>
-                <td>${game.precio.toFixed(2)}</td>
-                <td>{game.descuento}%</td>
-                <td>{game.activo ? 'Activo' : 'Inactivo'}</td>
-                <td className={styles.actions}>
-                  <button type="button" className={styles.action} onClick={() => abrirFormulario(game)}>
-                    Editar
-                  </button>
-                  <button type="button" className={styles.action} onClick={() => handleToggleStatus(game)}>
-                    {game.activo ? 'Dar de baja' : 'Activar'}
-                  </button>
-                  <button type="button" className={styles.delete} onClick={() => setJuegoAEliminar(game)}>
-                    Eliminar
-                  </button>
-                </td>
+        <div className={styles.tableWrapper}>
+          <table className={styles.table}>
+            <thead>
+              <tr>
+                <th>Título</th>
+                <th>Género</th>
+                <th>Plataforma</th>
+                <th>Precio</th>
+                <th>Descuento</th>
+                <th>Estado</th>
+                <th>Acciones</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {items.map((game) => (
+                <tr key={game._id} className={game.activo ? '' : styles.inactive}>
+                  <td>{game.titulo}</td>
+                  <td>{game.genero}</td>
+                  <td>{game.plataforma}</td>
+                  <td>${game.precio.toFixed(2)}</td>
+                  <td>{game.descuento}%</td>
+                  <td>{game.activo ? 'Activo' : 'Inactivo'}</td>
+                  <td>
+                    <div className={styles.actions}>
+                      <button type="button" className={styles.action} onClick={() => abrirFormulario(game)}>
+                        Editar
+                      </button>
+                      <button type="button" className={styles.action} onClick={() => handleToggleStatus(game)}>
+                        {game.activo ? 'Dar de baja' : 'Activar'}
+                      </button>
+                      <button type="button" className={styles.delete} onClick={() => setJuegoAEliminar(game)}>
+                        Eliminar
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
 
       {/* El Modal solo se muestra si hay un juego elegido para eliminar */}

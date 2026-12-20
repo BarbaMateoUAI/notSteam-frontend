@@ -1,14 +1,15 @@
 /* Estilos del formulario para crear o editar un juego. */
 
-/* Los campos uno debajo del otro */
+/* Los campos uno debajo del otro, en un formulario centrado */
 .form {
   display: flex;
   flex-direction: column;
   gap: 16px;
   max-width: 500px;
+  margin: 0 auto;
 }
 
-.form h2 {
+.form h1 {
   margin: 0;
 }
 
