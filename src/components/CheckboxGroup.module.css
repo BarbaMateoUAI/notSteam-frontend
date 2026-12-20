@@ -1,0 +1,13 @@
+/* Estilos del grupo de casillas: las opciones en fila, y bajan de línea si no entran. */
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+/* La casilla y su texto juntos */
+.option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}

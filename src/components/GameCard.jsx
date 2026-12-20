@@ -1,25 +1,23 @@
 // Tarjeta que muestra un juego del catálogo (imagen, título, precio y descuento).
+// Toda la tarjeta es un link a la página de detalle del juego.
+import { Link } from 'react-router-dom';
+import { formatPrice, precioConDescuento } from '../utils/formatPrice.js';
 import styles from './GameCard.module.css';
-
-// Convierte un número en texto de precio: 0 se muestra como "Gratis".
-const formatPrice = (value) => (value === 0 ? 'Gratis' : `$${value.toFixed(2)}`);
 
 // Recibe el juego por props desde el componente padre (Home).
 function GameCard({ game }) {
-  const { titulo, genero, plataforma, precio, descuento, imagen } = game;
-
-  // Precio con el descuento aplicado. Ej: 100 con 25% de descuento → 75.
-  const precioFinal = precio * (1 - descuento / 100);
+  const { _id, titulo, generos, plataformas, precio, descuento, imagen } = game;
+  const precioFinal = precioConDescuento(precio, descuento);
 
   return (
-    <article className={styles.card}>
+    <Link to={`/juegos/${_id}`} className={styles.card}>
       <img src={imagen} alt={titulo} className={styles.image} />
 
       <div className={styles.body}>
         <h2 className={styles.title}>{titulo}</h2>
-        <p className={styles.info}>
-          {genero} · {plataforma}
-        </p>
+        {/* join une la lista en un texto: ['RPG', 'Acción'] → "RPG, Acción" */}
+        <p className={styles.info}>{generos.join(', ')}</p>
+        <p className={styles.info}>{plataformas.join(', ')}</p>
 
         <div className={styles.prices}>
           {/* Si hay descuento, mostramos el porcentaje y el precio original tachado */}
@@ -32,7 +30,7 @@ function GameCard({ game }) {
           <span className={styles.price}>{formatPrice(precioFinal)}</span>
         </div>
       </div>
-    </article>
+    </Link>
   );
 }
 

@@ -1,13 +1,24 @@
-// Modal reutilizable para confirmar o cancelar acciones, como eliminar un juego.
+// Modal reutilizable: para confirmar o cancelar una acción (como eliminar un juego)
+// o para mostrar un aviso con un solo botón (como "Agregar al carrito").
 import styles from './Modal.module.css';
 
 // Props:
 // - titulo y mensaje: el texto que se muestra.
-// - onConfirm(): se llama al tocar "Confirmar".
-// - onCancel(): se llama al tocar "Cancelar".
+// - onConfirm(): se llama al tocar el botón principal.
+// - textoConfirmar: el texto del botón principal (por defecto "Confirmar").
+// - onCancel(): se llama al tocar "Cancelar". Si no se pasa, el botón Cancelar no aparece.
+// - peligroso: true pinta el botón principal de rojo (acciones que no se pueden deshacer).
 // - procesando: true mientras se espera al backend (deshabilita los botones).
 // El componente que lo usa decide cuándo mostrarlo: si no lo renderiza, no se ve.
-function Modal({ titulo, mensaje, onConfirm, onCancel, procesando }) {
+function Modal({
+  titulo,
+  mensaje,
+  onConfirm,
+  textoConfirmar = 'Confirmar',
+  onCancel,
+  peligroso = false,
+  procesando = false,
+}) {
   return (
     // overlay: fondo oscuro que tapa toda la página, para que no se pueda tocar otra cosa.
     <div className={styles.overlay}>
@@ -16,21 +27,23 @@ function Modal({ titulo, mensaje, onConfirm, onCancel, procesando }) {
         <p>{mensaje}</p>
 
         <div className={styles.buttons}>
+          {onCancel && (
+            <button
+              type="button"
+              className={styles.cancel}
+              onClick={onCancel}
+              disabled={procesando}
+            >
+              Cancelar
+            </button>
+          )}
           <button
             type="button"
-            className={styles.cancel}
-            onClick={onCancel}
-            disabled={procesando}
-          >
-            Cancelar
-          </button>
-          <button
-            type="button"
-            className={styles.confirm}
+            className={peligroso ? styles.danger : styles.confirm}
             onClick={onConfirm}
             disabled={procesando}
           >
-            {procesando ? 'Procesando...' : 'Confirmar'}
+            {procesando ? 'Procesando...' : textoConfirmar}
           </button>
         </div>
       </div>

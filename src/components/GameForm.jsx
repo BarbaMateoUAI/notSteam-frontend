@@ -1,15 +1,20 @@
 // Formulario con React Hook Form y Joi para crear o editar un juego.
-import { useForm } from 'react-hook-form';
+import { useEffect, useState } from 'react';
+import { useForm, Controller } from 'react-hook-form';
 import { joiResolver } from '@hookform/resolvers/joi';
-import { gameSchema } from '../validations/game.validation.js';
+import { useDispatch, useSelector } from 'react-redux';
+import { gameSchema, PLATAFORMAS } from '../validations/game.validation.js';
+import { genreSchema } from '../validations/genre.validation.js';
+import { fetchGenres, createGenre } from '../store/genresSlice.js';
+import CheckboxGroup from './CheckboxGroup.jsx';
 import styles from './GameForm.module.css';
 
 // Valores con los que arranca el formulario para un juego nuevo.
 const valoresVacios = {
   titulo: '',
   descripcion: '',
-  genero: '',
-  plataforma: '',
+  generos: [],
+  plataformas: [],
   precio: '',
   descuento: 0,
   imagen: '',
@@ -29,8 +34,8 @@ function GameForm({ game, onSave, onCancel, serverError }) {
     ? {
         titulo: game.titulo,
         descripcion: game.descripcion,
-        genero: game.genero,
-        plataforma: game.plataforma,
+        generos: game.generos,
+        plataformas: game.plataformas,
         precio: game.precio,
         descuento: game.descuento,
         imagen: game.imagen,
@@ -39,14 +44,67 @@ function GameForm({ game, onSave, onCancel, serverError }) {
     : valoresVacios;
 
   // isSubmitting es true mientras onSave está esperando la respuesta del backend.
+  // control: lo necesita Controller (ver más abajo).
+  // getValues y setValue: leer y cambiar un campo desde el código (los usamos al agregar un género).
   const {
     register,
+    control,
     handleSubmit,
+    getValues,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm({
     resolver: joiResolver(gameSchema),
     defaultValues: valoresIniciales,
   });
+
+  // Géneros: la lista sale del estado global (Redux) y se pide al backend al abrir el formulario.
+  const dispatch = useDispatch();
+  const nombresDeGeneros = useSelector((state) => state.genres.items).map((g) => g.nombre);
+
+  useEffect(() => {
+    dispatch(fetchGenres());
+  }, [dispatch]);
+
+  // Estado local del cuadro "Agregar género": no es parte de los datos del juego,
+  // por eso no lo maneja React Hook Form.
+  const [nuevoGenero, setNuevoGenero] = useState('');
+  const [errorGenero, setErrorGenero] = useState(null);
+  const [agregandoGenero, setAgregandoGenero] = useState(false);
+
+  const handleAgregarGenero = async () => {
+    // Validamos el nombre con Joi, con las mismas reglas que el backend.
+    const { error, value } = genreSchema.validate({ nombre: nuevoGenero });
+    if (error) {
+      setErrorGenero(error.details[0].message);
+      return;
+    }
+
+    setAgregandoGenero(true);
+    const resultado = await dispatch(createGenre(value.nombre));
+    setAgregandoGenero(false);
+
+    // Por ejemplo: "Ese género ya existe".
+    if (resultado.meta.requestStatus === 'rejected') {
+      setErrorGenero(resultado.payload);
+      return;
+    }
+
+    setNuevoGenero('');
+    setErrorGenero(null);
+    // Dejamos tildado el género recién creado (se suma a los que ya estaban elegidos).
+    setValue('generos', [...getValues('generos'), resultado.payload.nombre], {
+      shouldValidate: true,
+    });
+  };
+
+  // Enter en el cuadro de género agrega el género (y no envía todo el formulario).
+  const handleTeclaGenero = (event) => {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      handleAgregarGenero();
+    }
+  };
 
   return (
     <form onSubmit={handleSubmit(onSave)} className={styles.form} noValidate>
@@ -66,17 +124,67 @@ function GameForm({ game, onSave, onCancel, serverError }) {
         )}
       </label>
 
-      <label className={styles.field}>
-        Género
-        <input type="text" {...register('genero')} />
-        {errors.genero && <span className={styles.error}>{errors.genero.message}</span>}
-      </label>
+      {/* Controller conecta un componente propio (CheckboxGroup) con React Hook Form:
+          field.value es la lista elegida y field.onChange la actualiza.
+          Lo usamos porque con register, si hubiera una sola casilla,
+          React Hook Form guardaría true/false en vez de una lista. */}
+      <fieldset className={styles.fieldset}>
+        <legend>Géneros</legend>
 
-      <label className={styles.field}>
-        Plataforma
-        <input type="text" {...register('plataforma')} />
-        {errors.plataforma && <span className={styles.error}>{errors.plataforma.message}</span>}
-      </label>
+        {nombresDeGeneros.length === 0 && (
+          <p className={styles.hint}>Todavía no hay géneros. Agregá el primero.</p>
+        )}
+        <Controller
+          name="generos"
+          control={control}
+          render={({ field }) => (
+            <CheckboxGroup
+              opciones={nombresDeGeneros}
+              seleccionadas={field.value}
+              onChange={field.onChange}
+            />
+          )}
+        />
+
+        <div className={styles.addGenre}>
+          <input
+            type="text"
+            placeholder="Nuevo género"
+            value={nuevoGenero}
+            onChange={(event) => setNuevoGenero(event.target.value)}
+            onKeyDown={handleTeclaGenero}
+          />
+          <button
+            type="button"
+            className={styles.addButton}
+            onClick={handleAgregarGenero}
+            disabled={agregandoGenero}
+          >
+            {agregandoGenero ? 'Agregando...' : 'Agregar género'}
+          </button>
+        </div>
+
+        {errorGenero && <span className={styles.error}>{errorGenero}</span>}
+        {errors.generos && <span className={styles.error}>{errors.generos.message}</span>}
+      </fieldset>
+
+      <fieldset className={styles.fieldset}>
+        <legend>Plataformas</legend>
+        <Controller
+          name="plataformas"
+          control={control}
+          render={({ field }) => (
+            <CheckboxGroup
+              opciones={PLATAFORMAS}
+              seleccionadas={field.value}
+              onChange={field.onChange}
+            />
+          )}
+        />
+        {errors.plataformas && (
+          <span className={styles.error}>{errors.plataformas.message}</span>
+        )}
+      </fieldset>
 
       <label className={styles.field}>
         Precio

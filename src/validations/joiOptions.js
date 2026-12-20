@@ -13,6 +13,9 @@ const mensajes = {
   'number.base': 'El campo {#label} debe ser un número',
   'number.min': 'El campo {#label} debe ser {#limit} o más',
   'number.max': 'El campo {#label} debe ser {#limit} o menos',
+  'any.only': 'El campo {#label} tiene un valor no permitido',
+  'array.min': 'Elegí al menos una opción en {#label}',
+  'array.unique': 'El campo {#label} tiene valores repetidos',
 };
 
 // Los mensajes de arriba y sin comillas alrededor del nombre del campo.

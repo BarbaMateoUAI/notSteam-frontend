@@ -1,0 +1,85 @@
+/* Estilos de la página de detalle de un juego. */
+
+/* Imagen e información lado a lado; si no entran (celular), la información baja. */
+.layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  object-fit: cover;
+}
+
+/* La información ocupa el espacio que queda (mínimo 260px antes de bajar de línea) */
+.info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 260px;
+}
+
+.info p {
+  margin: 0 0 8px;
+}
+
+.info strong {
+  color: #ffffff;
+}
+
+/* Caja de compra: precio a la izquierda y botón a la derecha, al fondo de la columna */
+.buyBox {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background-color: #16202d;
+}
+
+.prices {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.discount {
+  padding: 2px 6px;
+  background-color: #4c6b22;
+  color: #beee11;
+  font-weight: bold;
+}
+
+.oldPrice {
+  font-size: 0.9rem;
+  text-decoration: line-through;
+}
+
+.price {
+  font-size: 1.2rem;
+  color: #ffffff;
+}
+
+.cartButton {
+  padding: 10px 20px;
+  border: none;
+  background-color: #4c6b22;
+  color: #ffffff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* pre-line respeta los saltos de línea que se escribieron en la descripción */
+.description {
+  white-space: pre-line;
+  line-height: 1.5;
+}
+
+.error {
+  color: #ff7b7b;
+}

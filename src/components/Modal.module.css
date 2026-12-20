@@ -34,7 +34,8 @@
 }
 
 .cancel,
-.confirm {
+.confirm,
+.danger {
   padding: 8px 16px;
   font-size: 1rem;
   cursor: pointer;
@@ -46,15 +47,23 @@
   color: #c7d5e0;
 }
 
-/* Rojo: eliminar no se puede deshacer */
+/* Verde: el botón principal de un aviso o una acción común */
 .confirm {
+  border: none;
+  background-color: #4c6b22;
+  color: #ffffff;
+}
+
+/* Rojo: para acciones que no se pueden deshacer, como eliminar */
+.danger {
   border: none;
   background-color: #a33a3a;
   color: #ffffff;
 }
 
 .cancel:disabled,
-.confirm:disabled {
+.confirm:disabled,
+.danger:disabled {
   opacity: 0.6;
   cursor: default;
 }

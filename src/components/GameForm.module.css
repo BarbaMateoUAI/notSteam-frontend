@@ -77,3 +77,49 @@
   background-color: transparent;
   color: #c7d5e0;
 }
+
+/* Grupo de casillas (géneros y plataformas) con su título (legend) */
+.fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid #2a475e;
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #8f98a0;
+}
+
+/* El cuadro de texto y el botón "Agregar género" en la misma fila */
+.addGenre {
+  display: flex;
+  gap: 8px;
+}
+
+.addGenre input {
+  flex: 1; /* el input ocupa todo el ancho que deja el botón */
+  padding: 8px;
+  border: 1px solid #2a475e;
+  background-color: #32404e;
+  color: #ffffff;
+  font-size: 1rem;
+}
+
+.addButton {
+  padding: 8px 16px;
+  border: 1px solid #c7d5e0;
+  background-color: transparent;
+  color: #c7d5e0;
+  font-size: 1rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.addButton:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

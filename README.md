@@ -9,10 +9,14 @@ Trabajo final de Metodologías y Desarrollo Web (UAI).
 ## Funcionalidades
 
 - **Catálogo público** (`/`): muestra los juegos activos con su precio, descuento y precio final.
+- **Detalle de un juego** (`/juegos/:id`): foto, géneros, plataformas, precio y descripción.
+  El botón "Agregar al carrito" muestra un aviso (la compra está fuera del alcance del proyecto).
 - **Registro e inicio de sesión** (`/register`, `/login`): validados con Joi; el token JWT se guarda en `localStorage`.
 - **Panel de administración** (`/dashboard`, privado):
   - Listado de todos los juegos (activos e inactivos).
   - Alta y edición con un formulario validado (React Hook Form + Joi).
+    Plataformas (Windows, Mac, Linux) y géneros se eligen con casillas de selección múltiple;
+    desde el mismo formulario se pueden agregar géneros nuevos.
   - Baja lógica: activar o desactivar un juego (deja de verse en el catálogo).
   - Baja física: eliminar un juego, con un modal para confirmar o cancelar.
 - **Ruta protegida:** entrar a `/dashboard` sin sesión redirige a `/login`.
@@ -55,10 +59,11 @@ al compilar, después de cambiarla hay que hacer un **Redeploy**.
 ```
 src/
 ├── api/axios.js          Instancia de Axios con la URL de la API e interceptores del token
-├── components/           Navbar, GameCard, GameForm y Modal (cada uno con su .module.css)
-├── pages/                Home, Login, Register y Dashboard
+├── components/           Navbar, GameCard, GameForm, CheckboxGroup y Modal (cada uno con su .module.css)
+├── pages/                Home, GameDetail, Login, Register y Dashboard
 ├── routes/               AppRouter (rutas) y PrivateRoute (protege /dashboard)
-├── store/                Store de Redux: authSlice (sesión) y gamesSlice (juegos y CRUD)
+├── store/                Store de Redux: authSlice (sesión), gamesSlice (juegos y CRUD) y genresSlice
+├── utils/formatPrice.js  Formato de precios y cálculo del descuento
 ├── validations/          Esquemas de Joi para los formularios
 ├── App.jsx               Layout: Navbar + rutas
 ├── main.jsx              Punto de entrada: Provider de Redux y BrowserRouter

@@ -1,12 +1,15 @@
 /* Estilos de la tarjeta de un juego. */
 
 /* En columna: imagen arriba y el resto abajo.
-   Las tarjetas de una misma fila miden lo mismo de alto (Flexbox las estira). */
+   Las tarjetas de una misma fila miden lo mismo de alto (Flexbox las estira).
+   Como la tarjeta es un link, le sacamos el color y el subrayado de los links. */
 .card {
   display: flex;
   flex-direction: column;
   width: 240px;
   background-color: #16202d;
+  color: inherit;
+  text-decoration: none;
 }
 
 /* La imagen ocupa todo el ancho y se recorta para que todas midan lo mismo */
@@ -32,7 +35,7 @@
 }
 
 .info {
-  margin: 0 0 12px;
+  margin: 0 0 4px;
   font-size: 0.85rem;
 }
 
@@ -41,6 +44,7 @@
    aunque algún título ocupe más renglones. */
 .prices {
   margin-top: auto;
+  padding-top: 8px;
   display: flex;
   justify-content: flex-end;
   align-items: center;

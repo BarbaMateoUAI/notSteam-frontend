@@ -114,8 +114,8 @@ function Dashboard() {
             <thead>
               <tr>
                 <th>Título</th>
-                <th>Género</th>
-                <th>Plataforma</th>
+                <th>Géneros</th>
+                <th>Plataformas</th>
                 <th>Precio</th>
                 <th>Descuento</th>
                 <th>Estado</th>
@@ -126,8 +126,9 @@ function Dashboard() {
               {items.map((game) => (
                 <tr key={game._id} className={game.activo ? '' : styles.inactive}>
                   <td>{game.titulo}</td>
-                  <td>{game.genero}</td>
-                  <td>{game.plataforma}</td>
+                  {/* join une la lista en un texto: ['RPG', 'Acción'] → "RPG, Acción" */}
+                  <td>{game.generos.join(', ')}</td>
+                  <td>{game.plataformas.join(', ')}</td>
                   <td>${game.precio.toFixed(2)}</td>
                   <td>{game.descuento}%</td>
                   <td>{game.activo ? 'Activo' : 'Inactivo'}</td>
@@ -158,6 +159,7 @@ function Dashboard() {
           mensaje={`¿Seguro que querés eliminar "${juegoAEliminar.titulo}"? Esta acción no se puede deshacer.`}
           onConfirm={handleConfirmDelete}
           onCancel={() => setJuegoAEliminar(null)}
+          peligroso
           procesando={eliminando}
         />
       )}

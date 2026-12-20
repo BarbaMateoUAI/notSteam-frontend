@@ -3,11 +3,20 @@
 import Joi from 'joi';
 import opciones from './joiOptions.js';
 
+// Las únicas plataformas posibles (las mismas que acepta el backend).
+export const PLATAFORMAS = ['Windows', 'Mac', 'Linux'];
+
 export const gameSchema = Joi.object({
   titulo: Joi.string().trim().min(2).max(80).required().label('título'),
   descripcion: Joi.string().trim().min(10).max(500).required().label('descripción'),
-  genero: Joi.string().trim().required().label('género'),
-  plataforma: Joi.string().trim().required().label('plataforma'),
+  // Listas: al menos un elemento y sin repetidos.
+  generos: Joi.array().items(Joi.string()).min(1).unique().required().label('géneros'),
+  plataformas: Joi.array()
+    .items(Joi.string().valid(...PLATAFORMAS))
+    .min(1)
+    .unique()
+    .required()
+    .label('plataformas'),
   // Los inputs devuelven texto ("19.99"); Joi lo convierte a número al validar.
   // .empty('') trata el input vacío como "no completado", así el error es "es obligatorio".
   precio: Joi.number().empty('').min(0).required().label('precio'),
